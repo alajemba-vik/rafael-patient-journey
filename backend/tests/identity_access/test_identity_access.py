@@ -197,3 +197,20 @@ def test_quick_login_stays_off_when_only_the_accounts_are_configured(db, client_
     )
 
     assert response.status_code == 403
+
+
+def test_a_six_character_password_is_accepted(db, client_as):
+    response = client_as(Role.ADMIN).post(
+        "/api/v1/auth/users", json={**NEW_STAFF, "password": "123456"}
+    )
+
+    assert response.status_code == 201
+
+
+def test_a_password_under_six_characters_is_refused(db, client_as):
+    response = client_as(Role.ADMIN).post(
+        "/api/v1/auth/users", json={**NEW_STAFF, "password": "12345"}
+    )
+
+    assert response.status_code == 422
+    assert db.scalar(select(User)) is None

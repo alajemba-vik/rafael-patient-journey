@@ -108,7 +108,7 @@ QUICK_LOGIN_EMAILS=["accueil@example.org","coordination@example.org"]
 QUICK_LOGIN_PASSWORD=<shared-demo-password>
 ```
 
-1. As admin, create each account on the "Comptes" page with that same password (at least 12 characters).
+1. As admin, create each account on the "Comptes" page with that same password (at least 6 characters, e.g. 123456 for demos).
 2. Put their emails in `QUICK_LOGIN_EMAILS` (in `backend/.env` locally; in the API project's environment variables on Vercel, then redeploy).
 3. To turn it off, remove either setting.
 

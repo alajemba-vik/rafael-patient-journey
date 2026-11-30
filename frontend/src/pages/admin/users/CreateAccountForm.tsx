@@ -10,7 +10,7 @@ import { TextField } from "../../../components/forms/TextField";
 
 type Role = AccountCreate["role"];
 const ROLES: Role[] = ["patient", "secretary", "professional", "coordinator", "admin"];
-const MIN_PASSWORD = 12;
+const MIN_PASSWORD = 6;
 
 export function CreateAccountForm() {
   const { t } = useTranslation();
