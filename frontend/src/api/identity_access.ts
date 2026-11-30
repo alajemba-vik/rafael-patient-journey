@@ -24,6 +24,31 @@ export function useLogin() {
   });
 }
 
+export type QuickLoginAccount = Schemas["QuickLoginAccount"];
+
+/** The demo accounts one can enter without typing; empty unless the API has quick login on. */
+export function useQuickLoginAccounts() {
+  return useQuery({
+    queryKey: ["quick-login-accounts"],
+    queryFn: () => unwrap(api.GET("/api/v1/auth/quick-login/accounts")),
+    enabled: session.getToken() === null,
+    staleTime: Infinity,
+    retry: false,
+  });
+}
+
+/** Log in as one of the quick-login accounts. */
+export function useQuickLogin() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (userId: string) => unwrap(api.POST("/api/v1/auth/quick-login", { body: { user_id: userId } })),
+    onSuccess: ({ access_token }) => {
+      session.start(access_token);
+      queryClient.removeQueries({ queryKey: ["me"] });
+    },
+  });
+}
+
 /** The logged-in account. Fetched once per session: it only changes when someone logs in. */
 export function useMe() {
   return useQuery({

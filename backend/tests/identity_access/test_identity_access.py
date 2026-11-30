@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from app import auth
 from app.audit import AuditEvent
+from app.config import get_settings
 from app.modules.identity_access.models import User
 from app.modules.identity_access.service import Role
 
@@ -128,3 +129,71 @@ def test_only_admins_read_the_audit_trail_and_attempts_are_audited(db, client_as
 
     assert response.status_code == 403
     assert db.scalar(select(AuditEvent.action)) == "audit.read.denied"
+
+
+# --- quick login ------------------------------------------------------------
+
+DEMO_PASSWORD = "synthetic-demo-password"
+
+
+def turn_quick_login_on(monkeypatch: pytest.MonkeyPatch, emails: list[str]) -> None:
+    monkeypatch.setattr(get_settings(), "quick_login_emails", emails)
+    monkeypatch.setattr(get_settings(), "quick_login_password", DEMO_PASSWORD)
+    monkeypatch.setattr(auth, "sign_in", lambda email, password: f"token:{email}:{password}")
+
+
+def test_quick_login_lists_only_the_configured_accounts_without_emails(db, client_as, monkeypatch):
+    add_user(db, Role.COORDINATOR, "coord@example.com")
+    add_user(db, Role.ADMIN, "admin@example.com")
+    turn_quick_login_on(monkeypatch, ["Coord@example.com"])
+
+    body = client_as(Role.PATIENT).get("/api/v1/auth/quick-login/accounts").json()
+
+    assert [(a["full_name"], a["role"]) for a in body] == [("Alex Synthetic", "coordinator")]
+    assert "email" not in body[0]
+
+
+def test_quick_login_signs_in_as_a_configured_account(db, client_as, monkeypatch):
+    user = add_user(db, Role.SECRETARY, "accueil@example.com")
+    turn_quick_login_on(monkeypatch, ["accueil@example.com"])
+
+    response = client_as(Role.PATIENT).post(
+        "/api/v1/auth/quick-login", json={"user_id": str(user.id)}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["access_token"] == f"token:accueil@example.com:{DEMO_PASSWORD}"
+
+
+def test_quick_login_is_refused_for_an_account_that_is_not_configured(db, client_as, monkeypatch):
+    admin = add_user(db, Role.ADMIN, "admin@example.com")
+    turn_quick_login_on(monkeypatch, ["accueil@example.com"])
+
+    response = client_as(Role.PATIENT).post(
+        "/api/v1/auth/quick-login", json={"user_id": str(admin.id)}
+    )
+
+    assert response.status_code == 403
+
+
+def test_quick_login_is_off_by_default(db, client_as):
+    user = add_user(db, Role.SECRETARY, "accueil@example.com")
+
+    accounts = client_as(Role.PATIENT).get("/api/v1/auth/quick-login/accounts")
+    response = client_as(Role.PATIENT).post(
+        "/api/v1/auth/quick-login", json={"user_id": str(user.id)}
+    )
+
+    assert accounts.json() == []
+    assert response.status_code == 403
+
+
+def test_quick_login_stays_off_when_only_the_accounts_are_configured(db, client_as, monkeypatch):
+    user = add_user(db, Role.SECRETARY, "accueil@example.com")
+    monkeypatch.setattr(get_settings(), "quick_login_emails", ["accueil@example.com"])
+
+    response = client_as(Role.PATIENT).post(
+        "/api/v1/auth/quick-login", json={"user_id": str(user.id)}
+    )
+
+    assert response.status_code == 403

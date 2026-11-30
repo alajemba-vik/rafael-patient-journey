@@ -99,6 +99,21 @@ else is touched. Never run it against a database holding real patients.
 2. `POST /api/v1/auth/login` returns a token. In `/docs`, click **Authorize** and paste it.
 3. From then on, the admin creates every other account with `POST /api/v1/auth/users` (needs `SUPABASE_SECRET_KEY` in `.env`).
 
+### Quick login (demos)
+
+For demos, the login page can list a few accounts to enter by choosing one, with nothing to type. It is off unless the API has both settings:
+
+```
+QUICK_LOGIN_EMAILS=["accueil@example.org","coordination@example.org"]
+QUICK_LOGIN_PASSWORD=<shared-demo-password>
+```
+
+1. As admin, create each account on the "Comptes" page with that same password (at least 12 characters).
+2. Put their emails in `QUICK_LOGIN_EMAILS` (in `backend/.env` locally; in the API project's environment variables on Vercel, then redeploy).
+3. To turn it off, remove either setting.
+
+While it is on, anyone who opens the login page can enter those accounts, so use it on synthetic data only and leave admin accounts out of the list unless the demo needs one. Accounts that aren't listed still need their own password.
+
 ## Deploy (Vercel)
 
 Two Vercel projects from this repository:

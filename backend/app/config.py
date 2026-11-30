@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     # Frontend addresses allowed to call the API from a browser. JSON list in .env.
     cors_origins: list[str] = ["http://localhost:5173"]
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    # Quick login, for demos on synthetic data: the login page lists these accounts and
+    # signs in as the chosen one with this shared password, with nothing to type. It is on
+    # only when both are set. JSON list in .env.
+    quick_login_emails: list[str] = []
+    quick_login_password: str = ""
 
     @property
     def is_production(self) -> bool:

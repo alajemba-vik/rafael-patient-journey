@@ -10,10 +10,16 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import audit, auth
+from app.config import get_settings
 from app.db import get_db
 from app.errors import ConflictError, ForbiddenError, UnauthorizedError
 from app.modules.identity_access.models import Role, User
-from app.modules.identity_access.schemas import AuditEventOut, UserCreate, UserOut
+from app.modules.identity_access.schemas import (
+    AuditEventOut,
+    QuickLoginAccount,
+    UserCreate,
+    UserOut,
+)
 
 __all__ = [
     "CurrentUser",
@@ -24,8 +30,10 @@ __all__ = [
     "get_users",
     "list_ids_with_role",
     "list_care_staff",
+    "list_quick_login_accounts",
     "list_users",
     "login",
+    "quick_login",
 ]
 
 _bearer = HTTPBearer(auto_error=False)
@@ -39,6 +47,38 @@ class CurrentUser:
 
 def login(email: str, password: str) -> str:
     return auth.sign_in(email, password)
+
+
+def list_quick_login_accounts(db: Session) -> list[QuickLoginAccount]:
+    """The accounts the login page offers to sign in as without typing; none when it is off.
+
+    Public on purpose: it is read before anyone is logged in, so it gives names and roles only.
+    """
+    emails = _quick_login_emails()
+    if not emails:
+        return []
+    users = db.scalars(select(User).where(User.email.in_(emails)).order_by(User.full_name))
+    return [QuickLoginAccount.model_validate(u) for u in users]
+
+
+def quick_login(db: Session, user_id: uuid.UUID) -> str:
+    """Sign in as one of the configured demo accounts with the shared demo password.
+
+    Only the accounts named in the settings can be entered this way; every other account
+    still needs its own password.
+    """
+    user = db.get(User, user_id)
+    if user is None or user.email not in _quick_login_emails():
+        raise ForbiddenError("Quick login is not available for this account")
+    return auth.sign_in(user.email, get_settings().quick_login_password)
+
+
+def _quick_login_emails() -> set[str]:
+    """Empty unless both the accounts and their shared password are configured."""
+    settings = get_settings()
+    if not settings.quick_login_password:
+        return set()
+    return {email.lower() for email in settings.quick_login_emails}
 
 
 def get_user(db: Session, user_id: uuid.UUID) -> User:

@@ -2,10 +2,11 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 
-import { useLogin } from "../../../api/identity_access";
+import { useLogin, useQuickLogin, useQuickLoginAccounts } from "../../../api/identity_access";
 import { ApiError } from "../../../api/core/client";
 import { session } from "../../../api/core/session";
 import { Button } from "../../../components/forms/Button";
+import { SelectField } from "../../../components/forms/SelectField";
 import { TextField } from "../../../components/forms/TextField";
 import { paths } from "../../../app/paths";
 
@@ -19,8 +20,14 @@ export function LoginPage() {
 
   const from = (location.state as { from?: string } | null)?.from ?? paths.home;
   const login = useLogin();
+  const quickAccounts = useQuickLoginAccounts().data ?? [];
+  const quickLogin = useQuickLogin();
 
   if (session.getToken()) return <Navigate to={paths.home} replace />;
+
+  function enterAs(userId: string) {
+    if (userId) quickLogin.mutate(userId, { onSuccess: () => navigate(from, { replace: true }) });
+  }
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -99,6 +106,27 @@ export function LoginPage() {
             </Button>
           </div>
         </form>
+
+        {quickAccounts.length > 0 && (
+          <div style={{ marginTop: "var(--space-6)" }}>
+            <SelectField
+              label={t("login.quickLabel")}
+              hint={quickLogin.isError ? t("login.quickError") : t("login.quickHint")}
+              value=""
+              disabled={quickLogin.isPending}
+              onChange={(event) => enterAs(event.target.value)}
+            >
+              <option value="">{t("login.quickChoose")}</option>
+              {quickAccounts.map((account) => (
+                <option key={account.id} value={account.id}>
+                  {[t(`labels.role.${account.role}`), account.full_name, account.discipline]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </option>
+              ))}
+            </SelectField>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -26,6 +26,21 @@ class LoginResponse(BaseModel):
     token_type: str = "bearer"
 
 
+class QuickLoginAccount(BaseModel):
+    """An account offered on the login page when quick login is on. No email: the page is public."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    full_name: str
+    role: Role
+    discipline: str | None = None
+
+
+class QuickLoginRequest(BaseModel):
+    user_id: uuid.UUID
+
+
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

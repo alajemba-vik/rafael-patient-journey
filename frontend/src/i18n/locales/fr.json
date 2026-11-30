@@ -189,7 +189,11 @@
     "expired": "Votre session a expiré. Reconnectez-vous.",
     "email": "Adresse e-mail",
     "password": "Mot de passe",
-    "submit": "Se connecter"
+    "submit": "Se connecter",
+    "quickLabel": "Connexion rapide (démo)",
+    "quickChoose": "Choisir un profil",
+    "quickHint": "Vous connecte avec ce compte de démonstration, sans mot de passe.",
+    "quickError": "La connexion rapide a échoué. Réessayez, ou connectez-vous avec un mot de passe."
   },
   "notFound": {
     "title": "Page introuvable",

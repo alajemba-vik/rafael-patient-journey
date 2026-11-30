@@ -10,6 +10,8 @@ from app.modules.identity_access.schemas import (
     AuditEventOut,
     LoginRequest,
     LoginResponse,
+    QuickLoginAccount,
+    QuickLoginRequest,
     UserCreate,
     UserOut,
 )
@@ -21,6 +23,16 @@ router = APIRouter(prefix="/auth", tags=["identity_access"])
 @router.post("/login")
 def login(body: LoginRequest) -> LoginResponse:
     return LoginResponse(access_token=service.login(body.email, body.password))
+
+
+@router.get("/quick-login/accounts")
+def list_quick_login_accounts(db: Session = Depends(get_db)) -> list[QuickLoginAccount]:
+    return service.list_quick_login_accounts(db)
+
+
+@router.post("/quick-login")
+def quick_login(body: QuickLoginRequest, db: Session = Depends(get_db)) -> LoginResponse:
+    return LoginResponse(access_token=service.quick_login(db, body.user_id))
 
 
 @router.get("/me")

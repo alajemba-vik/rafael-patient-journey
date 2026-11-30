@@ -189,7 +189,11 @@
     "expired": "Your session has expired. Please sign in again.",
     "email": "Email address",
     "password": "Password",
-    "submit": "Sign in"
+    "submit": "Sign in",
+    "quickLabel": "Quick login (demo)",
+    "quickChoose": "Choose a profile",
+    "quickHint": "Signs you in as this demo account, with no password.",
+    "quickError": "Quick login failed. Try again, or sign in with a password."
   },
   "notFound": {
     "title": "Page not found",
