@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { useLogin, useQuickLogin, useQuickLoginAccounts } from "../../../api/identity_access";
 import { ApiError } from "../../../api/core/client";
+import { useScenarios } from "../../../api/scenarios";
 import { session } from "../../../api/core/session";
 import { Button } from "../../../components/forms/Button";
 import { SelectField } from "../../../components/forms/SelectField";
@@ -22,6 +23,7 @@ export function LoginPage() {
   const login = useLogin();
   const quickAccounts = useQuickLoginAccounts().data ?? [];
   const quickLogin = useQuickLogin();
+  const hasScenarios = (useScenarios().data ?? []).length > 0;
 
   if (session.getToken()) return <Navigate to={paths.home} replace />;
 
@@ -126,6 +128,14 @@ export function LoginPage() {
               ))}
             </SelectField>
           </div>
+        )}
+
+        {hasScenarios && (
+          <p style={{ marginTop: "var(--space-5)", textAlign: "center" }}>
+            <Link className="rf-link" to={paths.scenarios}>
+              {t("scenarios.loginLink")}
+            </Link>
+          </p>
         )}
       </div>
     </div>

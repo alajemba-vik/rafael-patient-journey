@@ -22,8 +22,11 @@ from app.modules.identity_access.schemas import (
 )
 
 __all__ = [
+    "DEMO_EMAIL_DOMAIN",
     "CurrentUser",
     "Role",
+    "UserOut",
+    "create_demo_account",
     "create_user",
     "get_current_user",
     "get_role",
@@ -37,6 +40,9 @@ __all__ = [
 ]
 
 _bearer = HTTPBearer(auto_error=False)
+# Reserved by the internet standards never to exist: no email can reach a real person. The
+# demo data script recognises and removes demo rows by this ending.
+DEMO_EMAIL_DOMAIN = "demo.rafael.invalid"
 
 
 @dataclass(frozen=True)
@@ -71,6 +77,32 @@ def quick_login(db: Session, user_id: uuid.UUID) -> str:
     if user is None or user.email not in _quick_login_emails():
         raise ForbiddenError("Quick login is not available for this account")
     return auth.sign_in(user.email, get_settings().quick_login_password)
+
+
+def create_demo_account(
+    db: Session, full_name: str, role: Role, discipline: str | None = None
+) -> UserOut:
+    """A throwaway account for one test-scenario run, with the shared demo password.
+
+    For the scenarios module. Refused unless the demo password is configured; admins are
+    never created this way, since an admin could make accounts that outlive the demo.
+    """
+    password = get_settings().quick_login_password
+    if not password or role == Role.ADMIN:
+        raise ForbiddenError("Demo accounts are not available")
+    email = f"{role.value}.{uuid.uuid4().hex[:12]}@{DEMO_EMAIL_DOMAIN}"
+    account = User(
+        auth_subject=auth.create_account(email, password),
+        email=email,
+        full_name=full_name,
+        role=role,
+        discipline=discipline,
+    )
+    db.add(account)
+    db.flush()
+    audit.record(db, account.id, "user.create", None)
+    db.commit()
+    return UserOut.model_validate(account)
 
 
 def _quick_login_emails() -> set[str]:

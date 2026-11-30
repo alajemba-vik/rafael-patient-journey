@@ -172,9 +172,24 @@ def remove_demo_data(db: Session) -> int:
     """Delete every demo patient and staff member, and every row about a demo patient in any
     module (appointments, pathways and their milestones, questionnaire answers…), so nothing
     is left pointing at a deleted patient. The audit log is kept: it is never rewritten."""
-    patient_ids = list(db.scalars(select(Patient.id).where(_is_demo_email(Patient.email))))
     staff_ids = list(
-        db.scalars(select(User.id).where(User.auth_subject.startswith(DEMO_SUBJECT_PREFIX)))
+        db.scalars(
+            select(User.id).where(
+                # Seeded staff, and the accounts of test-scenario runs.
+                User.auth_subject.startswith(DEMO_SUBJECT_PREFIX) | _is_demo_email(User.email)
+            )
+        )
+    )
+    # A scenario run's patients have no email: they are the ones its accounts registered.
+    registered_by_demo = select(AuditEvent.patient_id).where(
+        AuditEvent.action == "patient.create", AuditEvent.actor_id.in_(staff_ids)
+    )
+    patient_ids = list(
+        db.scalars(
+            select(Patient.id).where(
+                _is_demo_email(Patient.email) | Patient.id.in_(registered_by_demo)
+            )
+        )
     )
     if patient_ids or staff_ids:
         # Notifications point at people and appointments by id: drop those about the demo.

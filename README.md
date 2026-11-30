@@ -99,20 +99,24 @@ else is touched. Never run it against a database holding real patients.
 2. `POST /api/v1/auth/login` returns a token. In `/docs`, click **Authorize** and paste it.
 3. From then on, the admin creates every other account with `POST /api/v1/auth/users` (needs `SUPABASE_SECRET_KEY` in `.env`).
 
-### Quick login (demos)
+### Test scenarios and quick login (demos)
 
-For demos, the login page can list a few accounts to enter by choosing one, with nothing to type. It is off unless the API has both settings:
+Two shortcuts for testers, both off unless the API has the demo password:
 
 ```
-QUICK_LOGIN_EMAILS=["accueil@example.org","coordination@example.org"]
 QUICK_LOGIN_PASSWORD=<shared-demo-password>
+QUICK_LOGIN_EMAILS=["accueil@example.org","coordination@example.org"]   # optional
 ```
 
-1. As admin, create each account on the "Comptes" page with that same password (at least 6 characters, e.g. 123456 for demos).
-2. Put their emails in `QUICK_LOGIN_EMAILS` (in `backend/.env` locally; in the API project's environment variables on Vercel, then redeploy).
-3. To turn it off, remove either setting.
+Set them in `backend/.env` locally, or in the API project's environment variables on Vercel (then redeploy). Remove the password to turn both off.
 
-While it is on, anyone who opens the login page can enter those accounts, so use it on synthetic data only and leave admin accounts out of the list unless the demo needs one. Accounts that aren't listed still need their own password.
+**Test scenarios** (`/scenarios-de-test`, linked from the login page). The tester picks a scenario (a day at reception, booking, coordinating a pathway, a practitioner's day, the patient's space). Each click creates accounts and synthetic patients for that run only, all carrying the same code in their name, and logs the tester in on the right screen. Two testers never share data. Scenarios live in `backend/app/modules/scenarios/service.py`; their titles and steps are in the locale files. There is no admin scenario: an admin could create accounts that outlive the demo.
+
+**Quick login.** The login page lists the accounts named in `QUICK_LOGIN_EMAILS`, to enter by choosing one. As admin, create each of them on the "Comptes" page with the demo password (at least 6 characters, e.g. 123456). Accounts that aren't listed still need their own password.
+
+`uv run python -m scripts.seed_demo --remove --yes` also removes the scenario runs' accounts and patients from the database. Their logins stay in Supabase Auth, unused: delete them in the Supabase dashboard from time to time (their emails end in `@demo.rafael.invalid`).
+
+While the password is set, anyone who opens the site can enter these accounts and create data, so use it on synthetic data only.
 
 ## Deploy (Vercel)
 

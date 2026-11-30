@@ -57,7 +57,7 @@ src/
     feedback/              loading, empty, error and "not allowed" states, status badge
     patient/               patient-file sections shared by portals (care team, appointments)
   pages/
-    public/                login · faq · not_found
+    public/                login · faq · scenarios · not_found
     patient/               home · appointments · pathway · questionnaires
     professional/          home · schedule · patients (file, clinical profile, report) · pathways · needs · dashboard
     shared/                notifications · tasks
@@ -84,6 +84,7 @@ URLs are per role), and most pages draw on several modules, so this table is the
 | `analytics`                             | `analytics.ts`          | `pages/professional/dashboard` (also shown to admins at `/admin/tableau-de-bord`)                                                                                                                                                                      |
 | `faq`                                   | `faq.ts`                | `pages/public/faq`, `pages/admin/faq`                                                                                                                                                                                                                  |
 | `notifications`                         | `notifications.ts`      | `pages/shared/notifications`, app shell (unread count)                                                                                                                                                                                                 |
+| `scenarios`                             | `scenarios.ts`          | `pages/public/scenarios`, the link on `pages/public/login`                                                                                                                                                                                             |
 
 ## Ownership
 

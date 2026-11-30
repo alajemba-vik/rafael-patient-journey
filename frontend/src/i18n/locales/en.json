@@ -195,6 +195,61 @@
     "quickHint": "Signs you in as this demo account, with no password.",
     "quickError": "Quick login failed. Try again, or sign in with a password."
   },
+  "scenarios": {
+    "title": "Test scenarios",
+    "intro": "Choose a scenario: we create synthetic data just for you and sign you in with the right profile. Your patients are called “Démo” followed by the code shown in your account name, at the top of the screen.",
+    "empty": "Test scenarios are turned off.",
+    "error": "The scenario couldn’t start. Try again in a moment.",
+    "start": "Start: {{title}}",
+    "loginLink": "Test a scenario",
+    "items": {
+      "reception_day": {
+        "title": "A day at reception",
+        "intro": "Four appointments today: one patient is arriving, another is already waiting, a third is late.",
+        "steps": [
+          "Check in the patient expected in a quarter of an hour.",
+          "Call the waiting patient in, then end their session.",
+          "Mark the late patient absent, then find them under “To call back”."
+        ]
+      },
+      "booking": {
+        "title": "Book, move and cancel an appointment",
+        "intro": "Two patients with their care team: one has an appointment tomorrow at 10:00, the other has none.",
+        "steps": [
+          "Book an appointment for the patient who has none.",
+          "Try to book the same slot for the other patient: it must be refused.",
+          "Move tomorrow’s appointment, then cancel it."
+        ]
+      },
+      "care_pathway": {
+        "title": "Coordinate a care pathway",
+        "intro": "A new patient nobody coordinates yet, and a patient already followed for whom a practitioner flagged a need.",
+        "steps": [
+          "Take on the new patient and add a practitioner to their team.",
+          "Open their pathway and record the intake assessment.",
+          "Deal with the need flagged for the other patient."
+        ]
+      },
+      "practitioner_day": {
+        "title": "A practitioner’s day",
+        "intro": "One session has just ended, one patient is in the waiting room and one session is planned in an hour.",
+        "steps": [
+          "Evaluate the finished session.",
+          "Open the waiting patient’s file and flag a need to the coordinator.",
+          "Book a follow-up appointment with one of your patients."
+        ]
+      },
+      "patient_portal": {
+        "title": "The patient’s space",
+        "intro": "A patient partway through a pathway: a questionnaire to fill in, a session to rate, an appointment tomorrow and a message from their coordinator.",
+        "steps": [
+          "Answer the quality-of-life questionnaire.",
+          "Rate today’s session.",
+          "Check tomorrow’s appointment and reply to the message."
+        ]
+      }
+    }
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This address doesn’t match any page."

@@ -16,6 +16,7 @@ from app.modules.pathways.router import router as pathways_router
 from app.modules.patients.router import router as patients_router
 from app.modules.questionnaires.router import router as questionnaires_router
 from app.modules.reception.router import router as reception_router
+from app.modules.scenarios.router import router as scenarios_router
 from app.modules.scheduling.router import router as scheduling_router
 
 settings = get_settings()
@@ -66,6 +67,7 @@ for router in (
     patients_router,
     questionnaires_router,
     reception_router,
+    scenarios_router,
     scheduling_router,
 ):
     app.include_router(router, prefix="/api/v1")

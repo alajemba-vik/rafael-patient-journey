@@ -5,6 +5,7 @@ import { AppShell } from "../components/layout/AppShell";
 import { RequireAuth, RoleHome } from "../components/layout/RequireAuth";
 import { FaqPage } from "../pages/public/faq/FaqPage";
 import { LoginPage } from "../pages/public/login/LoginPage";
+import { ScenariosPage } from "../pages/public/scenarios/ScenariosPage";
 import { NotFoundPage } from "../pages/public/not_found/NotFoundPage";
 import { paths, PATIENT_ID_PARAM } from "./paths";
 
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
     children: [
       { path: paths.login, element: <LoginPage /> },
       { path: paths.faq, element: <FaqPage /> },
+      { path: paths.scenarios, element: <ScenariosPage /> },
       {
         element: <RequireAuth />,
         children: [

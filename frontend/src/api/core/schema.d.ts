@@ -929,6 +929,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/scenarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Scenarios */
+        get: operations["list_scenarios_api_v1_scenarios_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/scenarios/{key}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Scenario */
+        post: operations["start_scenario_api_v1_scenarios__key__runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/scheduling/appointments": {
         parameters: {
             query?: never;
@@ -2457,6 +2491,35 @@ export interface components {
             average: number | null;
             /** By Question */
             by_question: components["schemas"]["QuestionAverage"][];
+        };
+        /**
+         * ScenarioKey
+         * @enum {string}
+         */
+        ScenarioKey: "reception_day" | "booking" | "care_pathway" | "practitioner_day" | "patient_portal";
+        /**
+         * ScenarioOut
+         * @description A scenario a tester can start. Its title and steps are in the frontend's locale files.
+         */
+        ScenarioOut: {
+            key: components["schemas"]["ScenarioKey"];
+            role: components["schemas"]["Role"];
+        };
+        /**
+         * ScenarioRun
+         * @description A started scenario: the tester is logged in as `role`; their data carries `code`.
+         */
+        ScenarioRun: {
+            /** Access Token */
+            access_token: string;
+            /**
+             * Token Type
+             * @default bearer
+             */
+            token_type: string;
+            role: components["schemas"]["Role"];
+            /** Code */
+            code: string;
         };
         /**
          * ScoreOut
@@ -4549,6 +4612,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CallBack"][];
+                };
+            };
+        };
+    };
+    list_scenarios_api_v1_scenarios_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScenarioOut"][];
+                };
+            };
+        };
+    };
+    start_scenario_api_v1_scenarios__key__runs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: components["schemas"]["ScenarioKey"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScenarioRun"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

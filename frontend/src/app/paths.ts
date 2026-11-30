@@ -4,6 +4,7 @@ export const paths = {
   home: "/",
   login: "/connexion",
   faq: "/faq",
+  scenarios: "/scenarios-de-test",
   notifications: "/notifications",
   tasks: "/taches",
   patient: {

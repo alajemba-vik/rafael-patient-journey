@@ -195,6 +195,61 @@
     "quickHint": "Vous connecte avec ce compte de démonstration, sans mot de passe.",
     "quickError": "La connexion rapide a échoué. Réessayez, ou connectez-vous avec un mot de passe."
   },
+  "scenarios": {
+    "title": "Scénarios de test",
+    "intro": "Choisissez un scénario : nous créons des données fictives rien que pour vous et vous connectons avec le bon profil. Vos patients s’appellent « Démo » suivi du code affiché dans votre nom de compte, en haut de l’écran.",
+    "empty": "Les scénarios de test sont désactivés.",
+    "error": "Le scénario n’a pas pu démarrer. Réessayez dans un instant.",
+    "start": "Démarrer : {{title}}",
+    "loginLink": "Tester un scénario",
+    "items": {
+      "reception_day": {
+        "title": "Une journée à l’accueil",
+        "intro": "Quatre rendez-vous aujourd’hui : un patient arrive, un autre attend déjà, un troisième est en retard.",
+        "steps": [
+          "Enregistrez l’arrivée du patient attendu dans un quart d’heure.",
+          "Faites entrer en séance le patient qui attend, puis terminez sa séance.",
+          "Marquez absent le patient en retard, puis retrouvez-le dans « À rappeler »."
+        ]
+      },
+      "booking": {
+        "title": "Prendre, déplacer et annuler un rendez-vous",
+        "intro": "Deux patients avec leur équipe de soins : l’un a un rendez-vous demain à 10 h, l’autre n’en a aucun.",
+        "steps": [
+          "Prenez un rendez-vous pour le patient qui n’en a pas.",
+          "Essayez de réserver le même créneau pour l’autre patient : il doit être refusé.",
+          "Déplacez le rendez-vous de demain, puis annulez-le."
+        ]
+      },
+      "care_pathway": {
+        "title": "Coordonner un parcours de soins",
+        "intro": "Un nouveau patient que personne ne coordonne encore, et un patient déjà suivi pour lequel un praticien a signalé un besoin.",
+        "steps": [
+          "Prenez en charge le nouveau patient et ajoutez un praticien à son équipe.",
+          "Ouvrez son parcours et enregistrez le bilan initial.",
+          "Traitez le besoin signalé pour l’autre patient."
+        ]
+      },
+      "practitioner_day": {
+        "title": "La journée d’un praticien",
+        "intro": "Une séance vient de se terminer, un patient attend en salle d’attente et une séance est prévue dans une heure.",
+        "steps": [
+          "Évaluez la séance terminée.",
+          "Ouvrez le dossier du patient qui attend et signalez un besoin au coordinateur.",
+          "Prenez un rendez-vous de suivi avec l’un de vos patients."
+        ]
+      },
+      "patient_portal": {
+        "title": "L’espace du patient",
+        "intro": "Un patient en cours de parcours : un questionnaire à remplir, une séance à évaluer, un rendez-vous demain et un message de son coordinateur.",
+        "steps": [
+          "Répondez au questionnaire de qualité de vie.",
+          "Évaluez la séance d’aujourd’hui.",
+          "Consultez votre rendez-vous de demain et répondez au message."
+        ]
+      }
+    }
+  },
   "notFound": {
     "title": "Page introuvable",
     "text": "Cette adresse ne correspond à aucune page."
