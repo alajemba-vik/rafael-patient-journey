@@ -1,3 +1,7 @@
+> **This repository has moved and is archived.** The project now lives in
+> [Rafael-Instut-Patient-Journey/plateforme-parcours-patient](https://github.com/Rafael-Instut-Patient-Journey/plateforme-parcours-patient/tree/Teo-Victoria-Louis-Hugo),
+> branch `Teo-Victoria-Louis-Hugo`, which is also what Vercel deploys. Nothing here is updated any more.
+
 # Rafaël Patient Journey
 
 Digital patient journey and management platform for Institut Rafaël: patient, practitioner, coordinator, reception and admin interfaces on one shared backend. The brief plans shared use with Institut Hartmann; the code doesn't separate the two institutes yet.
